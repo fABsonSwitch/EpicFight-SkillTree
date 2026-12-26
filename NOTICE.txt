@@ -1,0 +1,12 @@
+fABs' Epic Fight: Skill Trees 1.0.0
+Windows Bedrock port by fABsonSwitch, 26 December 2026
+Source and build instructions
+https://github.com/fABsonSwitch/EpicFight-SkillTree/tree/v1.0.0
+
+Based on Epic Fight: Skill Tree 21.3.3 by Yesman (maninthe_home).
+https://github.com/Antikythera-Studios/epicskills
+The tree data, interface textures, Ability Stone icon and menu sounds
+originate in the Java expansion. This port implements progression,
+controls, loot and rendering for LeviLamina. Distributed under the
+GNU General Public License version 3. See LICENSE.
+The LeviLamina template notice is included in Template-CC0.txt.

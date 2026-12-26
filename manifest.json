@@ -1,0 +1,22 @@
+{
+  "name": "${modName}",
+  "entry": "${modFile}",
+  "version": "${modVersion}",
+  "type": "native",
+  "platform": "${modPlatform}",
+  "dependencies": [
+    {
+      "name": "fABsEpicFight"
+    }
+  ],
+  "modmenu": {
+    "name": "fABs' Epic Fight: Skill Trees",
+    "icon": "icon.png",
+    "links": {
+      "source": "https://github.com/fABsonSwitch/EpicFight-SkillTree",
+      "issues": "https://github.com/fABsonSwitch/EpicFight-SkillTree/issues"
+    }
+  },
+  "author": "fABsonSwitch",
+  "description": "Unlock Epic Fight skills through Battleborn and Infernal Might."
+}
