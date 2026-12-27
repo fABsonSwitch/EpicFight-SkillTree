@@ -1,5 +1,5 @@
 set_project("EpicFightSkillTree")
-set_version("1.0.0")
+set_version("1.0.1")
 add_rules("mode.debug", "mode.release")
 
 add_repositories("levimc-repo https://github.com/LiteLDev/xmake-repo.git")
@@ -23,7 +23,7 @@ end
 
 target("fABsEpicFightSkillTree")
     add_rules("@levibuildscript/linkrule")
-    add_rules("@levibuildscript/modpacker", {modName = "fABsEpicFightSkillTree", modVersion = "1.0.0"})
+    add_rules("@levibuildscript/modpacker", {modName = "fABsEpicFightSkillTree", modVersion = "1.0.1"})
     if is_plat("windows") then
         add_defines("NOMINMAX", "UNICODE", "_HAS_CXX23=1", "LL_PLAT_C")
         set_exceptions("none") -- To avoid conflicts with /EHa.

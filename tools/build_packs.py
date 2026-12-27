@@ -7,7 +7,7 @@ from import_reference import generate, OUT
 
 RP = "dc27de32-72bf-4391-b54e-8c20572e9801"
 BP = "1b7cbc62-ec35-4227-b12c-91f93ead3524"
-VERSION = [1,0,0]
+VERSION = [1,0,1]
 
 
 def packs(jar):

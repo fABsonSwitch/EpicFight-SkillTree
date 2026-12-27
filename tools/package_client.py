@@ -30,6 +30,7 @@ def package(jar):
         "mods/"+MOD+"/"+MOD+".dll":native/(MOD+".dll"),
         "mods/"+MOD+"/Template-CC0.txt":ROOT/"Template-CC0.txt",
     }
+    base = "mods/" + MOD + "/"
     root = ROOT/"build/packs"
     for folder, uid, names in [
         ("behavior_packs", BP, ["items/ability_stone.json"]),
@@ -42,7 +43,7 @@ def package(jar):
         if uid == BP and data["dependencies"] != [{"uuid": RP, "version":VERSION}]:
             raise ValueError("Pack dependency mismatch")
         for name in [*names,"manifest.json","pack_icon.png"]:
-            sources[prefix+name]=root/prefix/name
+            sources[base+prefix+name]=root/prefix/name
 
     rp = root/"resource_packs/EpicFightSkillTree"
     gui="assets/epicskills/textures/gui/"
@@ -51,7 +52,7 @@ def package(jar):
                 if n.startswith(gui) and n.endswith(".png")]
     for rel in [*images,"sounds/sound_definitions.json","sounds/epicskills/hover.ogg",
                 "sounds/epicskills/gain_ability_points.ogg"]:
-        sources[(rp/rel).relative_to(root).as_posix()]=rp/rel
+        sources[base+(rp/rel).relative_to(root).as_posix()]=rp/rel
     output = ROOT/"build/EpicFightSkillTree-client-windows-x64.zip"
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         archive = Path(temp)/output.name

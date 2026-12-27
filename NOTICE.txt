@@ -1,7 +1,7 @@
-fABs' Epic Fight: Skill Trees 1.0.0
+fABs' Epic Fight: Skill Trees 1.0.1
 Windows Bedrock port by fABsonSwitch, 26 December 2026
 Source and build instructions
-https://github.com/fABsonSwitch/EpicFight-SkillTree/tree/v1.0.0
+https://github.com/fABsonSwitch/EpicFight-SkillTree/tree/v1.0.1
 
 Based on Epic Fight: Skill Tree 21.3.3 by Yesman (maninthe_home).
 https://github.com/Antikythera-Studios/epicskills
