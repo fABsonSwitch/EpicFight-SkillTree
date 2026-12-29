@@ -23,8 +23,12 @@ def audit(jar,core):
         import tomllib
         lip = tomllib.loads((ROOT/"lip.toml").read_text(encoding="utf-8"))
         client = lip["variants"][""][0]
-        assert client["deps"]["github.com/fABsonSwitch/EpicFight"] == lip["version"] == "1.0.1"
+        assert client["deps"]["github.com/fABsonSwitch/EpicFight"] == lip["version"] == "1.0.2"
         assert client["assets"][0]["place"] == [{"src":NATIVE,"dest":NATIVE}]
+        assert NATIVE+"config/" in client["preserve"]
+        assert not any(path.startswith(NATIVE+"config/") for path in z.namelist())
+        assert client["assets"][0]["urls"][0].replace("{{version}}",lip["version"]).endswith(
+            "/releases/download/v"+lip["version"]+"/"+archive.name)
         assert all(not name.endswith((".jar",".class",".pdb",".py")) for name in z.namelist())
         native=json.loads(z.read(NATIVE+"manifest.json"))
         assert native["name"]=="fABsEpicFightSkillTree"
@@ -33,7 +37,7 @@ def audit(jar,core):
         bp=json.loads(z.read(BP+"manifest.json"))
         rp=json.loads(z.read(RP+"manifest.json"))
         assert bp["dependencies"]==[{"uuid":rp["header"]["uuid"],"version":rp["header"]["version"]}]
-        assert native["version"]=="1.0.1" and bp["header"]["version"]==rp["header"]["version"]==[1,0,1]
+        assert native["version"]=="1.0.2" and bp["header"]["version"]==rp["header"]["version"]==[1,0,1]
         for doc in ("LICENSE","NOTICE.txt","Template-CC0.txt"):
             assert z.read(NATIVE+doc)==(ROOT/doc).read_bytes()
         assert not any(path.endswith(".mcfunction") for path in z.namelist())

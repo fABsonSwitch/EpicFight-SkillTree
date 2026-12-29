@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import tempfile
+import tomllib
 from build_packs import packs, BP, RP, VERSION
 from import_reference import OUT
 
@@ -16,6 +17,12 @@ def package(jar):
     packs(jar)
     native = ROOT / "bin" / MOD
     manifest = json.loads((native/"manifest.json").read_text())
+    lip = tomllib.loads((ROOT/"lip.toml").read_text(encoding="utf-8"))
+    if manifest.get("version") != lip["version"]:
+        raise ValueError("Rebuild the native manifest for the version in lip.toml")
+    folder = f"mods/{MOD}/"
+    if lip["variants"][""][0]["assets"][0]["place"] != [{"src":folder, "dest":folder}]:
+        raise ValueError("Launcher installation must retain the full mod folder")
     if (manifest["name"] != MOD or manifest["entry"] != MOD+".dll" or
             manifest["platform"] != "client" or manifest["dependencies"] != [{"name":"fABsEpicFight"}]):
         raise ValueError("Unexpected native manifest")
@@ -30,7 +37,7 @@ def package(jar):
         "mods/"+MOD+"/"+MOD+".dll":native/(MOD+".dll"),
         "mods/"+MOD+"/Template-CC0.txt":ROOT/"Template-CC0.txt",
     }
-    base = "mods/" + MOD + "/"
+    base = folder
     root = ROOT/"build/packs"
     for folder, uid, names in [
         ("behavior_packs", BP, ["items/ability_stone.json"]),

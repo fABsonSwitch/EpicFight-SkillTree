@@ -2,7 +2,7 @@
 
 ## Install a local build
 
-1. Back up the test world and close Minecraft. Install the updated Epic Fight v1.0.1 client with the progression interface.
+1. Back up the test world and close Minecraft. Install the updated Epic Fight v1.0.2 client with the progression interface.
 2. Extract the client archive. Place `fABsEpicFightSkillTree` under the instance’s `mods` directory.
 3. Keep both pack directories inside the mod folder for automatic loading.
 4. Start the world and press **N**. If the extension cannot find the required Epic Fight interface, it disables itself.
