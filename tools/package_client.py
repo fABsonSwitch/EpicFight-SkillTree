@@ -20,8 +20,8 @@ def package(jar):
     lip = tomllib.loads((ROOT/"lip.toml").read_text(encoding="utf-8"))
     if manifest.get("version") != lip["version"]:
         raise ValueError("Rebuild the native manifest for the version in lip.toml")
-    folder = f"mods/{MOD}/"
-    if lip["variants"][""][0]["assets"][0]["place"] != [{"src":folder, "dest":folder}]:
+    folder = f"{MOD}/"
+    if lip["variants"][""][0]["assets"][0]["place"] != [{"src":folder, "dest":"mods/"+folder}]:
         raise ValueError("Launcher installation must retain the full mod folder")
     if (manifest["name"] != MOD or manifest["entry"] != MOD+".dll" or
             manifest["platform"] != "client" or manifest["dependencies"] != [{"name":"fABsEpicFight"}]):
@@ -30,12 +30,12 @@ def package(jar):
         raise ValueError("Native icon path must match the package")
     (native/"icon.png").write_bytes((ROOT/"icon.png").read_bytes())
     sources = {
-        "mods/"+MOD+"/LICENSE":ROOT/"LICENSE",
-        "mods/"+MOD+"/NOTICE.txt":ROOT/"NOTICE.txt",
-        "mods/"+MOD+"/icon.png":native/"icon.png",
-        "mods/"+MOD+"/manifest.json":native/"manifest.json",
-        "mods/"+MOD+"/"+MOD+".dll":native/(MOD+".dll"),
-        "mods/"+MOD+"/Template-CC0.txt":ROOT/"Template-CC0.txt",
+        folder+"LICENSE":ROOT/"LICENSE",
+        folder+"NOTICE.txt":ROOT/"NOTICE.txt",
+        folder+"icon.png":native/"icon.png",
+        folder+"manifest.json":native/"manifest.json",
+        folder+MOD+".dll":native/(MOD+".dll"),
+        folder+"Template-CC0.txt":ROOT/"Template-CC0.txt",
     }
     base = folder
     root = ROOT/"build/packs"

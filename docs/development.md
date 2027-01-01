@@ -2,10 +2,16 @@
 
 ## Install a local build
 
-1. Back up the test world and close Minecraft. Install the updated Epic Fight v1.0.2 client with the progression interface.
+1. Back up the test world and close Minecraft. Install the Epic Fight 1.0.3 or newer client with progression API v1.
 2. Extract the client archive. Place `fABsEpicFightSkillTree` under the instance’s `mods` directory.
 3. Keep both pack directories inside the mod folder for automatic loading.
 4. Start the world and press **N**. If the extension cannot find the required Epic Fight interface, it disables itself.
+
+## Compatibility
+
+Skill Trees and Epic Fight have independent versions. The launcher requires Epic Fight 1.0.3 or newer. LeviLamina loads the base mod first by name. Skill Trees requests API v1 from `EpicFight_GetApi` and checks its size and callbacks before registering progression or replacing book drops.
+
+Keep the v1 members in their original order and append new callbacks at the end. Retain the v1 entry point and existing skill identifiers. Run `tests/reference.py` with the matching Java archive and the updated Epic Fight checkout before shipping a new client. A new game or LeviLamina build may require recompilation.
 
 ## Operator commands
 

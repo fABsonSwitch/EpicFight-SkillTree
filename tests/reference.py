@@ -7,25 +7,33 @@ import re
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-NATIVE = "mods/fABsEpicFightSkillTree/"
+NATIVE = "fABsEpicFightSkillTree/"
 BP = NATIVE + "behavior_packs/EpicFightSkillTree/"
 RP = NATIVE + "resource_packs/EpicFightSkillTree/"
+
+
+def api_fields(header):
+    code = re.sub(r"//[^\n]*", "", header)
+    body = code.split("struct EpicFightApi {", 1)[1].split("};", 1)[0]
+    return [re.sub(r"\s+", "", field) for field in body.split(";") if field.strip()]
 
 
 def audit(jar,core):
     archive = ROOT / "build/EpicFightSkillTree-client-windows-x64.zip"
     checksum = archive.with_suffix(".zip.sha256").read_text().split()[0]
     assert checksum == hashlib.sha256(archive.read_bytes()).hexdigest()
-    assert (ROOT/"src/EpicFightApi.h").read_text() == (core/"src/EpicFightApi.h").read_text()
+    required = api_fields((ROOT/"src/EpicFightApi.h").read_text())
+    provided = api_fields((core/"src/EpicFightApi.h").read_text())
+    assert required and provided[:len(required)] == required, "Epic Fight progression API v1 changed"
     with ZipFile(jar) as source, ZipFile(archive) as z:
         assert not z.testzip()
         assert all(name.startswith(NATIVE) for name in z.namelist())
         import tomllib
         lip = tomllib.loads((ROOT/"lip.toml").read_text(encoding="utf-8"))
         client = lip["variants"][""][0]
-        assert client["deps"]["github.com/fABsonSwitch/EpicFight"] == lip["version"] == "1.0.2"
-        assert client["assets"][0]["place"] == [{"src":NATIVE,"dest":NATIVE}]
-        assert NATIVE+"config/" in client["preserve"]
+        assert client["deps"]["github.com/fABsonSwitch/EpicFight"] == ">=1.0.3"
+        assert client["assets"][0]["place"] == [{"src":NATIVE,"dest":"mods/"+NATIVE}]
+        assert "mods/"+NATIVE+"config/" in client["preserve"]
         assert not any(path.startswith(NATIVE+"config/") for path in z.namelist())
         assert client["assets"][0]["urls"][0].replace("{{version}}",lip["version"]).endswith(
             "/releases/download/v"+lip["version"]+"/"+archive.name)
@@ -37,7 +45,7 @@ def audit(jar,core):
         bp=json.loads(z.read(BP+"manifest.json"))
         rp=json.loads(z.read(RP+"manifest.json"))
         assert bp["dependencies"]==[{"uuid":rp["header"]["uuid"],"version":rp["header"]["version"]}]
-        assert native["version"]=="1.0.2" and bp["header"]["version"]==rp["header"]["version"]==[1,0,1]
+        assert native["version"] == lip["version"] and bp["header"]["version"]==rp["header"]["version"]==[1,0,1]
         for doc in ("LICENSE","NOTICE.txt","Template-CC0.txt"):
             assert z.read(NATIVE+doc)==(ROOT/doc).read_bytes()
         assert not any(path.endswith(".mcfunction") for path in z.namelist())

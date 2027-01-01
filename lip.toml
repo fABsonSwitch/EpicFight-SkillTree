@@ -1,12 +1,12 @@
 format = 4
 id = "github.com/fABsonSwitch/EpicFight-SkillTree"
-version = "1.0.2"
+version = "1.0.3"
 
 [info]
 name = "fABs' Epic Fight: Skill Trees"
 description = "Learn 23 Epic Fight skills with XP and Ability Stones in two connected skill trees. Both packs load automatically."
 tags = ["gameplay"]
-logo = "https://raw.githubusercontent.com/fABsonSwitch/EpicFight-SkillTree/v1.0.2/icon.png"
+logo = "https://raw.githubusercontent.com/fABsonSwitch/EpicFight-SkillTree/v1.0.3/icon.png"
 
 [[variants.""]]
 side = "client"
@@ -15,11 +15,11 @@ preserve = ["mods/fABsEpicFightSkillTree/config/"]
 
 [variants."".deps]
 "github.com/LiteLDev/LeviLamina" = "26.60.14"
-"github.com/fABsonSwitch/EpicFight" = "1.0.2"
+"github.com/fABsonSwitch/EpicFight" = ">=1.0.3"
 
 [[variants."".assets]]
 type = "zip"
 urls = ["https://github.com/fABsonSwitch/EpicFight-SkillTree/releases/download/v{{version}}/EpicFightSkillTree-client-windows-x64.zip"]
 place = [
-  { src = "mods/fABsEpicFightSkillTree/", dest = "mods/fABsEpicFightSkillTree/" }
+  { src = "fABsEpicFightSkillTree/", dest = "mods/fABsEpicFightSkillTree/" }
 ]

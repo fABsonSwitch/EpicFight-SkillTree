@@ -6,14 +6,14 @@
 
 Spend experience on **23 skills** across two connected trees. Start with Roll or Step in **Battleborn**, then enter the Nether to unlock **Infernal Might**. Both trees share Endurance, so you only need to learn it once.
 
-[**Download v1.0.2**](https://github.com/fABsonSwitch/EpicFight-SkillTree/releases/tag/v1.0.2) · Minecraft Bedrock for Windows · LeviLamina 26.60.14
+[**Download v1.0.3**](https://github.com/fABsonSwitch/EpicFight-SkillTree/releases/tag/v1.0.3) · Minecraft Bedrock for Windows · LeviLamina 26.60.14
 
-This expansion requires the [fABs’ Epic Fight v1.0.2 client](https://github.com/fABsonSwitch/EpicFight/releases/tag/v1.0.2) and runs in locally hosted worlds.
+Requires [fABs’ Epic Fight](https://github.com/fABsonSwitch/EpicFight/releases/latest) **1.0.3 or later** for Windows and a locally hosted world. You can update Epic Fight independently as long as it supports progression API v1 and the same LeviLamina build.
 
 ## Installation
 
-1. Back up your world and close Minecraft. Install Epic Fight v1.0.2 and its dependencies first.
-2. Extract [the Skill Trees client ZIP](https://github.com/fABsonSwitch/EpicFight-SkillTree/releases/download/v1.0.2/EpicFightSkillTree-client-windows-x64.zip) into the same instance root. Leave both pack folders inside `mods/fABsEpicFightSkillTree/`. LeviLamina loads them automatically.
+1. Back up your world and close Minecraft. Install Epic Fight 1.0.3 or later and its dependencies first.
+2. Extract [the Skill Trees client ZIP](https://github.com/fABsonSwitch/EpicFight-SkillTree/releases/download/v1.0.3/EpicFightSkillTree-client-windows-x64.zip) into the instance's `mods/` folder. Replace the old mod files and keep your `config/` folder. Leave both pack folders inside `mods/fABsEpicFightSkillTree/`. LeviLamina loads them automatically.
 3. Open a local world and press **N**. The tree replaces skill books while the expansion is active. Ability Stones can drop from eligible mobs and appear in structure chests.
 
 For commands, build instructions and test coverage, see the [technical guide](docs/development.md).
